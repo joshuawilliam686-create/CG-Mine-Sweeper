@@ -8,8 +8,8 @@ using namespace std;
 
 class MineSweeper{
 private:
-    static const int MAX_ROWS = 16;
-    static const int MAX_COLS = 30;
+    static const int MAX_ROWS = 15;
+    static const int MAX_COLS = 15;
     int rows;
     int cols;
     int MINES;
@@ -21,22 +21,22 @@ private:
 public:
     MineSweeper(int difficulty){
     if(difficulty == 1){
-        rows = 5;
-        cols = 5;
-        MINES = 5;
-        TimeLimit = 120;
+        rows = 3;
+        cols = 3;
+        MINES = 3;
+        TimeLimit = 60;
     }
     else if(difficulty == 2){
-        rows = 16;
-        cols = 15;
-        MINES = 20;
-        TimeLimit = 180;
+        rows = 9;
+        cols = 9;
+        MINES = 10;
+        TimeLimit = 90;
     }
     else{
-        rows = 16;
-        cols = 30;
-        MINES = 99;
-        TimeLimit = 210;
+        rows = 15;
+        cols = 15;
+        MINES = 30;
+        TimeLimit = 180;
     }
     MaxFlags = MINES - 2;
     board.assign(rows, vector<char>(cols, '-'));
@@ -112,7 +112,9 @@ void internalBoard(){
       }
           return revealed;
       }
+
    void RenderBoard(){
+       cout <<"    ";
         for(int i = 0; i < cols; i++){
             if (i < 10) {
                 cout << i << "  ";
@@ -122,8 +124,13 @@ void internalBoard(){
             }
         }
         cout << endl;
-        for(int i = 0; i < rows; i++){
-            cout << i << "  ";
+        for(int j = 0; i < rows; i++){
+            if(j < 10){
+                cout << j <<"   ";
+            }
+            else{
+                cout << j <<"  ";
+            }
             for(int j = 0; j < cols; j++){
                 cout << board[i][j] << "  ";
             }
