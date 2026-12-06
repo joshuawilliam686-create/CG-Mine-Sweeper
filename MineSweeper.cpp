@@ -171,16 +171,16 @@ void internalBoard(){
             cout << "Time left: " << timeLeft << " seconds" << endl;
             char action;
             int row, col;
-            cout <"Enter action to perform: ";
+            cout <<"Enter action to perform: ";
             cin >> action;
             
             if(action == 'q' || action == 'Q'){
                 cout <<"Game Over" << endl;
-                cout <<"You quit the game! << endl;
+                cout <<"You quit the game!" << endl;
                 gameOver = true;
                 continue;
             }
-            if(action == 'u' || action = 'U'){
+            if(action == 'u' || action == 'U'){
                 if(undos == maxundo){
                     cout <<"No undos left!" << endl;
                 }
