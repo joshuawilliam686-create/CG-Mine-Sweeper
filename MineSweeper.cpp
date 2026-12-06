@@ -39,13 +39,13 @@ public:
         TimeLimit = 180;
     }
     MaxFlags = MINES - 2;
-    board.assign(rows, vector<char>(cols, '-'));
+    board.assign(rows, vector<char>(cols, '#'));
 }
 
 void internalBoard(){
         for(int i = 0; i < rows; i++){
             for(int j = 0; j < cols; j++){
-                board[i][j] = '-';
+                board[i][j] = '#';
             }
         }
     }
@@ -66,8 +66,7 @@ void internalBoard(){
         int count = 0;
         for(int i = row - 1; i <= row + 1; i++){
             for(int j = col - 1; j <= col + 1; j++){
-                if (i >= 0 && i < rows &&
-                    j >= 0 && j < cols) {
+                if (i >= 0 && i < rows && j >= 0 && j < cols) {
                     if (i == row && j == col) {
                         continue;
                     }
@@ -82,7 +81,7 @@ void internalBoard(){
 
    int revealEmptyCells(int row, int col){
        queue<pair<int, int>> cells;
-       int revealed;
+       int revealed = 0;
        int nearby = MinesPresent(row, col);
        board[row][col] = '0' + nearby;
        revealed++;
@@ -98,7 +97,7 @@ void internalBoard(){
           for(int i = currentrow - 1; i <= currentrow + 1; i++){
               for(int j = currentcol - 1; j <= currentcol + 1; j++){
                   if(i >= 0 && i < rows && j >= 0 && j < cols){
-                      if (board[i][j] == '-' && mines[i][j] == false){
+                      if (board[i][j] == '#' && mines[i][j] == false){
                           int neighbourMines = MinesPresent(i, j);
                           board[i][j] = '0' + neighbourMines;
                           revealed++;
@@ -124,12 +123,12 @@ void internalBoard(){
             }
         }
         cout << endl;
-        for(int j = 0; i < rows; i++){
-            if(j < 10){
-                cout << j <<"   ";
+        for(int i = 0; i < rows; i++){
+            if(i < 10){
+                cout << i <<"   ";
             }
             else{
-                cout << j <<"  ";
+                cout << i <<"  ";
             }
             for(int j = 0; j < cols; j++){
                 cout << board[i][j] << "  ";
@@ -214,7 +213,7 @@ void internalBoard(){
                 cout << "This cell has a flag! Remove it first." << endl;
                 continue;
             }
-            if(board[row][col] != '-'){
+            if(board[row][col] != '#'){
                 cout << "This cell is already opened!" << endl;
                 continue;
             }
