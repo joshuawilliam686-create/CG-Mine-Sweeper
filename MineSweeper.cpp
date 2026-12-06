@@ -152,12 +152,17 @@ void internalBoard(){
         int SafeCells = rows * cols - MINES;
         int flagsLeft = MaxFlags;
         bool gameOver = false;
+        int undos = 0;
+        int maxundo = 3;
+        vector<vector<vector<char>>> boardHistory;
+        vector<int> flagsHistory;
+        vector<int> movesHistory;
         cout << "MINESWEEPER " << endl;
         cout << "Mines: " << MINES << endl;
         cout << "Flags: " << MaxFlags << endl;
         cout << "Time limit: " << TimeLimit << " seconds" << endl;
 
-        cout << "Type o to open a cell or f to place/remove a flag" << endl;
+        cout << "Commands: o row col(open), f row col(flag), u(undo, maximum 3), q(quit)" << endl;
         time_t startTime = time(0);
         while (gameOver == false) {
             RenderBoard();
@@ -166,12 +171,41 @@ void internalBoard(){
             cout << "Time left: " << timeLeft << " seconds" << endl;
             char action;
             int row, col;
-            cout << "Enter action (o = open, f = flag): ";
+            cout <"Enter action to perform: ";
             cin >> action;
-            cout << "Enter row: ";
-            cin >> row;
-            cout << "Enter column: ";
-            cin >> col;
+            
+            if(action == 'q' || action == 'Q'){
+                cout <<"Game Over" << endl;
+                cout <<"You quit the game! << endl;
+                gameOver = true;
+                continue;
+            }
+            if(action == 'u' || action = 'U'){
+                if(undos == maxundo){
+                    cout <<"No undos left!" << endl;
+                }
+            else if(boardHistory.size() == 0){
+                cout <<"Nothing to undo!" << endl;
+            }
+            else{
+                board = boardHistory.back();
+                boardHistory.pop_back();
+                flagsLeft = flagsHistory.back();
+                flagsHistory.pop_back();
+                moves = movesHistory.back();
+                movesHistory.pop_back();
+                undos++;
+                cout <<"Undo Done!" << endl;
+            }
+            continue;
+            }
+
+            if(action != 'o' && action != 'O' && action != 'f' && action != 'F'){
+                cout << "Invalid action! Use o, f, u or q." << endl;
+                continue;
+            }
+            cin >> row >> col;
+            
             if(time(0) - startTime >= TimeLimit){
                 cout << "TIME IS UP!" << endl;
                 revealMines();
@@ -186,29 +220,30 @@ void internalBoard(){
             }
             if(action == 'f' || action == 'F'){
                 if(board[row][col] == 'F'){
-                    board[row][col] = '-';
+                    boardHistory.push_back(board);
+                    flagsHistory.push_back(flagsLeft);
+                    movesHistory.push_back(moves);
+                    board[row][col] = '#';
                     flagsLeft++;
                     cout << "Flag removed." << endl;
                 }
-                else if(board[row][col] != '-'){
-                    cout << "You cannot put a flag on an opened cell!"
-                         << endl;
+                else if(board[row][col] != '#'){
+                    cout << "You cannot put a flag on an opened cell!" << endl;
                 }
                 else if(flagsLeft == 0){
                     cout << "No flags left!" << endl;
                 }
                 else{
+                    boardHistory.push_back(board);
+                    flagsHistory.push_back(flagsLeft);
+                    movesHistory.push_back(moves);
                     board[row][col] = 'F';
                     flagsLeft--;
-
                     cout << "Flag placed." << endl;
                 }
                 continue;
             }
-            if(action != 'o' && action != 'O'){
-                cout << "Invalid action! Use o or f." << endl;
-                continue;
-            }
+            
             if(board[row][col] == 'F'){
                 cout << "This cell has a flag! Remove it first." << endl;
                 continue;
@@ -217,6 +252,11 @@ void internalBoard(){
                 cout << "This cell is already opened!" << endl;
                 continue;
             }
+
+            boardHistory.push_back(board);
+            flagsHistory.push_back(flagsLeft);
+            movesHistory.push_back(moves);
+            
             if(mines[row][col] == true){
                 cout << "BOOM! You hit a mine!" << endl;
                 revealMines();
