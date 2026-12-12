@@ -42,14 +42,6 @@ public:
     board.assign(rows, vector<char>(cols, '#'));
 }
 
-void internalBoard(){
-        for(int i = 0; i < rows; i++){
-            for(int j = 0; j < cols; j++){
-                board[i][j] = '#';
-            }
-        }
-    }
-
     void placeMines(){
         int count = 0;
         while(count < MINES){
@@ -243,15 +235,6 @@ void internalBoard(){
                 }
                 continue;
             }
-            
-            if(board[row][col] == 'F'){
-                cout << "This cell has a flag! Remove it first." << endl;
-                continue;
-            }
-            if(board[row][col] != '#'){
-                cout << "This cell is already opened!" << endl;
-                continue;
-            }
 
             boardHistory.push_back(board);
             flagsHistory.push_back(flagsLeft);
@@ -299,7 +282,6 @@ int main() {
         cout <<"Invalid Level, enter 1 for easy, 2 for medium, 3 for hard Levels!" << endl;
             }
     MineSweeper Player(difficulty);
-    Player.internalBoard();
     Player.placeMines();
     Player.play();
     return 0;
