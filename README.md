@@ -1,6 +1,6 @@
 # CG-Mine-Sweeper
 
-##About the Project:
+## About the Project:
 A C++ Minesweeper console game for a Data Structures and Algorithms semester project, developed collaboratively by a team of two. This project is about building a console version game of mine sweeper that the player can install and play in termainal.
 
 ## Features:
