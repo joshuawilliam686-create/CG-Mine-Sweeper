@@ -4,11 +4,11 @@
 A C++ Minesweeper console game for a Data Structures and Algorithms semester project, developed collaboratively by a team of two. This project is about building a console version game of mine sweeper that the player can install and play in termainal.
 
 ## Features:
-Multiple dificulty levels.
-Limited time.
-Limited flags (maxFlags = mines - 2).
-Max undos 3.
-Mines placement.
+- Multiple dificulty levels.
+- Limited time.
+- Limited flags (maxFlags = mines - 2).
+- Max undos 3.
+- Mines placement.
 
 ## Technologies used:
 c++
@@ -19,6 +19,8 @@ c++
 - Put flags on the cells that u suspect to be mines.
 - Avoid revealing any mine.
 - Open all safe cells to Win.
+
+
 **Use the following commands to play the game:**
 - o row col(open)
 - f row col(flag)
